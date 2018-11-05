@@ -1,4 +1,3 @@
-# Environment Information
 Several PowerShell functions are available to get information about the loaded environment modules.
 
 All **loaded environment modules** can be listed with
