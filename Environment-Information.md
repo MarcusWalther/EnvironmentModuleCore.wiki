@@ -21,3 +21,7 @@ As usual, this function can be specialized using various filter arguments.
 The **modified environment variables** can be listed with the help of the command
 
 `Get-EnvironmentModulePath`
+
+The **available environment module parameters** can be listed with the help of the command
+
+`Get-EnvironmentModuleParameter`
