@@ -1,4 +1,3 @@
-# EnvironmentModules Wiki
 The wiki pages should give you more detailed Knowledge About the structure and the usage of the developed PowerShell module.
 
 The environment modules can manipulate the PowerShell environment using different mechanisms. An overview is given in the table below.
