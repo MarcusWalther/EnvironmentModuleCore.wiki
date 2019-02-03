@@ -1,4 +1,4 @@
-Functions can be added to the environment in the "*.psm1" file. A new function is registered using the procedure shown below. Functions can be overwritten by other environment modules.
+Functions can be added to the environment in the "*.psm1" file. A new function is registered using the procedure shown below.
 
 | **Function**   | **Description**  | 
 |----------------|------------------|
@@ -15,4 +15,10 @@ param(
 $Module.AddFunction("Start-MyApplication", {
     & application.exe $args + @("something")
 })
+```
+
+Functions can be overwritten by other environment modules, so that the user automatically calls the function of the youngest module. If you want to call a specific function of a specific module, you could use the following method:
+
+```powershell
+Invoke-EnvironmentModuleFunction <FunctionName> <ModuleName> -ArgumentList <Arguments>
 ```
