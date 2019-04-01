@@ -1,6 +1,10 @@
-The wiki pages should give you more detailed Knowledge About the structure and the usage of the developed PowerShell module.
+The wiki pages should give you more detailed Knowledge about the structure and the usage of the developed PowerShell module.
 
-The environment modules can manipulate the PowerShell environment using different mechanisms. An overview is given in the table below.
+<p align="center">
+<img src="https://github.com/MarcusWalther/EnvironmentModuleCoreSrc/blob/master/Doc/Overview.png?raw=true" height="250">
+</p>
+
+The module **EnvironmentModuleCore** is a usual Powershell Module. It gives you the possibility to manipulate the PowerShell environment using Environment Modules. Each Environment Module is a Module that can use the following extension points of the environment:
 
 | **Category**               | **Description**                             |
 |----------------------------|---------------------------------------------|
@@ -8,3 +12,8 @@ The environment modules can manipulate the PowerShell environment using differen
 | [Functions](https://github.com/MarcusWalther/EnvironmentModules/wiki/Working-with-Functions) | PowerShell functions can be added to the environment. The behavior is similar to the functions added to usual PowerShell modules. The major difference is, that environment module functions are only available when the environment module was loaded explicitly. There is no auto discover functionality that loads the module containing the function automatically. |
 | [Aliases](https://github.com/MarcusWalther/EnvironmentModules/wiki/Working-with-Aliases) | PowerShell alias definitions can be added to the environment. |
 | [Parameters](https://github.com/MarcusWalther/EnvironmentModules/wiki/Working-with-Parameters) | Environment Modules can define parameters that are handled by the environment modules core. These parameters can be read and manipulated by other environment modules or the user |
+
+This behavior is visualized by the following picture:
+<p align="center">
+<img src="https://github.com/MarcusWalther/EnvironmentModuleCoreSrc/blob/master/Doc/Details.png?raw=true" height="300">
+</p>
