@@ -8,7 +8,7 @@ Functions can be added to the environment in the "*.psm1" file. A new function i
 ```powershell
 param(
     [parameter(Position=0, Mandatory=$true)]
-    [EnvironmentModules.EnvironmentModule]
+    [EnvironmentModuleCore.EnvironmentModule]
     $Module
 )
 
