@@ -10,7 +10,7 @@ Environment variables can be modified in the "*.psm1" file of the module. Severa
 ```powershell
 param(
     [parameter(Position=0, Mandatory=$true)]
-    [EnvironmentModules.EnvironmentModule]
+    [EnvironmentModuleCore.EnvironmentModule]
     $Module
 )
 
