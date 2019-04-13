@@ -11,7 +11,7 @@ $env:PSModuleRoot
 # You can also add a new folder to the environment variable if you like.
 ```
 
-### 3. Create a new Powershell module manifest (psd1) called "HelloWorld"
+### 3. Create a new Powershell module manifest (psd1)
 ```powershell
 mkdir ~/Documents/Powershell/Modules/HelloWorld
 New-ModuleManifest -Path "~/Documents/Powershell/Modules/HelloWorld/HelloWorld.psd1" -RequiredModules "EnvironmentModuleCore" -RootModule "HelloWorld.psm1" -ModuleList "HelloWorld"
