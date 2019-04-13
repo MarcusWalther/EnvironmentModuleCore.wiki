@@ -1,4 +1,4 @@
-The wiki pages should give you more detailed Knowledge about the structure and the usage of the developed PowerShell module.
+The wiki pages should give you more detailed Knowledge about the structure and the usage of the developed PowerShell module. A hello world example is given [here](https://github.com/MarcusWalther/EnvironmentModules/wiki/Getting-Started).
 
 <p align="center">
 <img src="https://github.com/MarcusWalther/EnvironmentModuleCoreSrc/blob/master/Doc/Overview.png?raw=true" height="250">
