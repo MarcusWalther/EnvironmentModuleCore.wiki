@@ -1,9 +1,9 @@
-### 0. Install the module from the Powershell Gallery
+### 1. Install the module from the Powershell Gallery
 ```powershell
 Install-Module EnvironmentModuleCore
 ```
 
-### 1. Choose a folder defined in $env:PSModuleRoot that should be used as storage location
+### 2. Choose a folder defined in $env:PSModuleRoot that should be used as storage location
 ```powershell
 # Check the paths that are used to identify Powershell Modules
 $env:PSModuleRoot
@@ -11,13 +11,13 @@ $env:PSModuleRoot
 # You can also add a new folder to the environment variable if you like.
 ```
 
-### 2. Create a new Powershell module manifest (psd1) called "HelloWorld"
+### 3. Create a new Powershell module manifest (psd1) called "HelloWorld"
 ```powershell
 mkdir ~/Documents/Powershell/Modules/HelloWorld
 New-ModuleManifest -Path "~/Documents/Powershell/Modules/HelloWorld/HelloWorld.psd1" -RequiredModules "EnvironmentModuleCore" -RootModule "HelloWorld.psm1" -ModuleList "HelloWorld"
 ```
 
-### 3. Create a psm1 file and store it next to the manifest file
+### 4. Create a psm1 file and store it next to the manifest file
 ```powershell
 # This content is stored in ~/Documents/Powershell/Modules/HelloWorld/HelloWorld.psm1
 param(
@@ -28,12 +28,12 @@ param(
 $Module.AddSetPath("HELLOWORLD", ("I was set by an environment module"))
 ```
 
-### 4. Update the Cache so that the module is found
+### 5. Update the Cache so that the module is found
 ```powershell
 Update-EnvironmentModuleCache
 ```
 
-### 5. Load the module and check the result
+### 6. Load the module and check the result
 ```powershell
 Import-EnvironmentModule HelloWorld
 $env:HELLOWORLD
