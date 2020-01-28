@@ -1,10 +1,10 @@
 # Environment Module Detection
-Environment modules are PowerShell modules with additional Information (pse-file). Hence they are listed as usual PowerShell modules when typing `Get-Module -ListAvailable`. The module dependencies must be checked in order to separate usual and Environment modules. An Environment module has a dependency to the EnvironmentModules module that is described in the psd1 file.
+Environment modules are PowerShell modules with additional Information (pse-file). Hence they are listed as usual PowerShell modules when typing `Get-Module -ListAvailable`. The module dependencies must be checked in order to separate usual and Environment modules. An Environment module has a dependency to the EnvironmentModuleCore module that is part of the psd1 file.
 
-`RequiredModules = @("EnvironmentModules", ...)`
+`RequiredModules = @("EnvironmentModuleCore", ...)`
 
 # Root Path Detection
-Each Environment module has a root path pointing to the working directory (variable `$module.RootPath`). The root path contains the relevant files for the module, like program executables or project files. This directory is identified by a list of relevant files (described in pse1 file).
+Each Environment module has a root path pointing to the main directory of the module (e.g. the program installation directory). The root path contains the relevant files of the module, like program executables or project files. This directory is identified by a list of relevant files (described in the pse1 file).
 
 `RequiredItems = @("<File1>",..., "<FileN>")`
 
@@ -27,7 +27,7 @@ The defined search paths are sorted regarding their priority and checked afterwa
 
 Furthermore it is possible to add a custom priority and a sub path for the search. 
 
-`DefaultRegistryPaths = @("@{Type="DIRECTORY"; Key="<Directory>"; SubPath="<SubPath>"; Priority=<Priority>},...)`
+`DefaultSearchPaths = @("@{Type="DIRECTORY"; Key="<Directory>"; SubPath="<SubPath>"; Priority=<Priority>},...)`
 
 ## Custom Search Paths
 If the root directory of a module can not be found on a System, it is possible to add custom search paths. Therefore the function `Add-EnvironmentModuleSearchPath` was added.
