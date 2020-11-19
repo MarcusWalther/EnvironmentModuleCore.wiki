@@ -15,7 +15,7 @@ The directories that are checked by default are described in the pse1 file. Thes
 
 `DefaultSearchPaths = @(@{Type="ENVIRONMENT_VARIABLE";Key="<Variable>"},...)`
 
-`DefaultRegistryPaths = @(@{Type="REGISTRY";Key="<RegistryKey1>"},...)`
+`DefaultSearchPaths = @(@{Type="REGISTRY";Key="<RegistryKey1>"},...)`
 
 Each search path has a priority. The default paths above have the following priorities:
 
