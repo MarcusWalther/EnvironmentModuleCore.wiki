@@ -27,7 +27,7 @@ The defined search paths are sorted regarding their priority and checked afterwa
 
 Furthermore it is possible to add a custom priority and a sub path for the search. 
 
-`DefaultSearchPaths = @("@{Type="DIRECTORY"; Key="<Directory>"; SubPath="<SubPath>"; Priority=<Priority>},...)`
+`DefaultSearchPaths = @(@{Type="DIRECTORY"; Key="<Directory>"; SubPath="<SubPath>"; Priority=<Priority>},...)`
 
 ## Custom Search Paths
 If the root directory of a module can not be found on a System, it is possible to add custom search paths. Therefore the function `Add-EnvironmentModuleSearchPath` was added.
