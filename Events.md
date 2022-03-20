@@ -1,4 +1,11 @@
-The code does only provide one event at the moment. Is is invoked when an Environment module was loaded successfully. The Event is called **"EnvironmentModuleLoaded"** and it does provide two arguments - the module and the loaded directly boolean variable.
+The code does provide different events that can be catched using "Register-EngineEvent".
+
+## EnvironmentModule Loaded
+The event is invoked when an EnvironmentModule was loaded successfully. The Event is called **"EnvironmentModuleLoaded"** and it does provide the following arguments:
+1. [ModuleInfo] module: The module that was loaded
+1. [Boolean] loadedDirectly: $True if the module was loaded directly. False if it was loaded as dependency.
+1. [Boolean] silentMode: $True if the module was loaded in silent mode.
+
 The code below shows the usage of this Event by example. It does rename the actual tab of the ConEmu console to the name of the loaded module.
 
 ```powershell
@@ -22,3 +29,13 @@ $_ = Register-EngineEvent -SourceIdentifier "EnvironmentModuleLoaded" -Action {
     }
 }
 ```
+
+## EnvironmentModule Switched
+The event is invoked when an EnvironmentModule was switched successfully. The Event is called **"EnvironmentModuleSwitched"** and it does provide the following arguments:
+1. [string] moduleFullName: The full name of the module that was replaced.
+1. [string] newModuleFullName: The full name of the new module that was loaded.
+
+## EnvironmentModule Parameter Changed
+The event is invoked when an EnvironmentModule parameter was changed successfully. The Event is called **"EnvironmentModuleParameterChanged"** and it does provide the following arguments:
+1. [string] parameter: The name of the parameter that was set/changed.
+1. [ParameterInfo] value: The parameter information object.
