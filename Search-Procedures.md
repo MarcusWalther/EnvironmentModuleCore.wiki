@@ -51,4 +51,14 @@ Each search path has a priority. The default paths above have the following prio
 The defined search paths are sorted regarding their priority and checked afterwards. The path with the highest priority number is checked first. The first identified directory that contains the required files is used as module root directory.
 
 ## Custom Search Paths
-If the root directory of a module can not be found on a System, it is possible to add custom search paths. Therefore the function `Add-EnvironmentModuleSearchPath` was added.
+If the root directory of a module can not be found on a System, it is possible to add custom search paths. Therefore the Powershell function _Add-EnvironmentModuleSearchPath_ was added. By default such an custom search path is stored for the active user only. But it is also possible to store the search path for all users of the system, by passing the _-IsGlobal_ argument.
+
+> :newspaper: **Syntax**:
+  ```pwsh
+  Add-EnvironmentModuleSearchPath <ModuleFullName> (DIRECTORY|REGISTRY|ENVIRONMENT_VARIABLE) <Value> [-SubFolder <SubFolder>] [-Priority <Priority>] [-IsGlobal]
+  ```
+
+> :pencil: _Example_:
+  ```pwsh
+  Add-EnvironmentModuleSearchPath Antlr DIRECTORY D:\Libraries\Antlr\
+  ```
