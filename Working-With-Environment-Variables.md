@@ -14,7 +14,7 @@ Paths = @(
 :pencil: _Example_: 
 ```powershell
 Paths = @(
-  @{Mode=APPEND; Key="PATH"; Value="%[Path]{ModuleRoot}"},...
+  @{Mode=APPEND; Key="PATH"; Value="%[Path]{ModuleRoot}%"},...
 )
 ```
 
