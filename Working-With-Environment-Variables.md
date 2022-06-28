@@ -18,6 +18,10 @@ Paths = @(
 )
 ```
 
+***
+💡 **Value Placeholders are supported.**
+***
+
 # Dynamic definition (psm1 file)
 Several manipulation functions are available that can be directly called on the EnvironmentModule object in the *.psm1 file. All functions require two parameters (variable name and value) and the offer the possibility for a third parameter (key for dynamic manipulation). The environment variable is created if it does not already exist.
 
