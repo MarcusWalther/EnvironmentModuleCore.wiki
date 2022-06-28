@@ -1,17 +1,23 @@
-Aliases can be added to the environment in the "*.pse1" file. A new parameter is registered in the _Parameters_ variable as shown below.
+Parameters can be added to the environment module in the "*.pse1" file. A new parameter is registered in the _Parameters_ field as shown below. Afterwards it is possible to read or manipulate the parameters at runtime. All parameters are removed when the module is unloaded.
 
-## Example of a pse1 file adding new parameters
+# Static definition (pse1 file)
 ```powershell
 @{
     ...
     Parameters = @{
         "MyProgram.Parameter1" = "Default"
-        "MyProgram.Parameter2" = "Value2"
+        "MyProgram.Parameter2" = "%[Path]{ModuleRoot}/MySolution.sln%"
     }
     ...
 }
 ```
-The parameters can than be read or manipulated using the functions listed below.
+
+***
+💡 **Value Placeholders are supported.**
+***
+
+# Dynamic access
+The parameters can be read or manipulated using the functions listed below.
 
 | **Function**   | **Description**  | 
 |----------------|------------------|
