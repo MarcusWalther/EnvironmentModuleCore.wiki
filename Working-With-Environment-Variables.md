@@ -18,7 +18,7 @@ Paths = @(
 )
 ```
 
-# Static definition (psm1 file)
+# Dynamic definition (psm1 file)
 Several manipulation functions are available that can be directly called on the EnvironmentModule object in the *.psm1 file. All functions require two parameters (variable name and value) and the offer the possibility for a third parameter (key for dynamic manipulation). The environment variable is created if it does not already exist.
 
 | **Function**   | **Description**  | 
@@ -40,7 +40,7 @@ $Module.AddPrependPath("PATH", $Module.ModuleRoot)
 $Module.AddAppendPath("LIB_PATH", "$($Module.ModuleRoot)\lib\")
 ```
 
-# Dynamic definition
+# Manipulation at runtime
 As an advanced feature it is also possible to manipulate the environment variable definition at runtime. Therefore it is necessary to define static environment variable with a unique key (either in the *.pse1 or *.psm1 file).
 
 :pencil: _Example_:
