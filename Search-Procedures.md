@@ -18,25 +18,33 @@ It is also possible to specify different file names targeting the same file. Thi
 ## Default Search Paths
 The directories that are checked by default are described in the pse1 file. These directories can either be given by a path, an environment variable or a registry key.
 
-#### Directory (short syntax)
+### Directory (short syntax)
 > :newspaper: **Syntax**:
 > `DefaultSearchPaths = @("<Directory>",...)`
 
 > :pencil: _Example_: `DefaultSearchPaths = @("C:\Programs\MyProgram\bin", "/opt/my_program/bin")`
 
-#### Directory (long syntax)
+***
+💡 **Value Placeholders are supported.**
+***
+
+### Directory (long syntax)
 > :newspaper: **Syntax**:
 > `DefaultSearchPaths = @(@{Type="DIRECTORY";Key="<Variable>";[SubFolder="<SubFolder>"];[Priority=<Priority>]},...)`
 
 > :pencil: _Example_: `DefaultSearchPaths = @(@{Type="DIRECTORY";Key="C:\Programs\MyProgram\bin"})`
 
-#### Environment Variables
+***
+💡 **Value Placeholders are supported.**
+***
+
+### Environment Variables
 > :newspaper: **Syntax**:
 > `DefaultSearchPaths = @(@{Type="ENVIRONMENT_VARIABLE";Key="<Variable>";[SubFolder="<SubFolder>"];[Priority=<Priority>]},...)`
 
 > :pencil: _Example_: `DefaultSearchPaths = @(@{Type="ENVIRONMENT_VARIABLE";Key="JAVA_HOME";SubFolder="bin"})`
 
-#### Registry (Windows only)
+### Registry (Windows only)
 > :newspaper: **Syntax**:
 > `DefaultSearchPaths = @(@{Type="REGISTRY";Key="<RegistryKey>";[SubFolder="<SubFolder>"];[Priority=<Priority>]},...)`
 
