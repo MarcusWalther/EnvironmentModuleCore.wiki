@@ -4,6 +4,7 @@ Different fields of the pse1 file support placeholders that can be used to avoid
 |----------------|------------------|
 | **%[Path]{ModuleBase}%** | The path to the directory containing the module description file (psd1). |
 | **%[Path]{ModuleRoot}%** | The path to the root directory of the module (see "Search Procedure" for details). |
+| **%[Path]{TmpDirectory}%** | The path to the temporary directory of the module. |
 
 An example is shown below
 
