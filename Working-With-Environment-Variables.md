@@ -14,12 +14,16 @@ Paths = @(
 :pencil: _Example_: 
 ```powershell
 Paths = @(
-  @{Mode=APPEND; Key="PATH"; Value="%[Path]{ModuleRoot}%"},...
+  @{Mode=APPEND; Key="PATH"; Value="%[Path]{ModuleRoot}%;:Value2"},...
 )
 ```
 
 ***
 💡 **Value Placeholders are supported.**
+***
+
+***
+💡 **If multiple path entries should be added, it is possible to use ":;" or ";:" as platform independent separator.**
 ***
 
 # Dynamic definition (psm1 file)
