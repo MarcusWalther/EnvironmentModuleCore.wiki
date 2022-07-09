@@ -7,14 +7,14 @@ The simplest way of defining a environment variable is by specifying it in the _
 :newspaper: **Syntax**:
 ```powershell
 Paths = @(
-  @{Mode=(SET|APPEND|PREPEND); Variable="<Name of Environment Variable>"; Value="<Value>"; [Key="<Key>"]},...
+  @{Mode="(SET|APPEND|PREPEND)"; Variable="<Name of Environment Variable>"; Value="<Value>"; [Key="<Key>"]},...
 )
 ```
 
 :pencil: _Example_: 
 ```powershell
 Paths = @(
-  @{Mode=APPEND; Key="PATH"; Value="%[Path]{ModuleRoot}%;:Value2"},...
+  @{Mode="APPEND"; Variable="PATH"; Value="%[Path]{ModuleRoot}%;:Value2"},...
 )
 ```
 
