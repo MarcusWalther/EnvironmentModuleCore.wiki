@@ -1,4 +1,5 @@
-The code does provide different events that can be catched using "Register-EngineEvent".
+# Global Events
+The code does provide different events that can be catched using "Register-EngineEvent". This can for instance be used to change the header of your console according to the actually loaded module.
 
 ## EnvironmentModule Loaded
 The event is invoked when an EnvironmentModule was loaded successfully. The Event is called **"EnvironmentModuleLoaded"** and it does provide the following arguments:
@@ -39,3 +40,47 @@ The event is invoked when an EnvironmentModule was switched successfully. The Ev
 The event is invoked when an EnvironmentModule parameter was changed successfully. The Event is called **"EnvironmentModuleParameterChanged"** and it does provide the following arguments:
 1. [string] parameter: The name of the parameter that was set/changed.
 1. [ParameterInfo] value: The parameter information object.
+
+# Module events
+The EnvironmentModule class does also provide events that can be registered using the Powershell function "Register-ObjectEvent". 
+
+## EnvironmentModule Loaded
+This event is triggered right after the loading procedure of the module was completed. All registered functions, aliases, etc. are available at the point of invocation. The following arguments are provided:
+1. [ModuleInfo] module: The module that was loaded
+
+The code below shows a simple module file (psm1) that does use the event.
+
+```powershell
+param(
+    [parameter(Position=0, Mandatory=$true)]
+    [EnvironmentModuleCore.EnvironmentModule]
+    $Module
+)
+
+$Module.AddFunction("Start-Cmd", {
+    return $args + @("something")
+})
+
+Register-ObjectEvent -InputObject $Module -EventName "OnLoaded" -Action {
+    $env:PROGRAM_D_LOADED = "true"
+    Start-Cmd | Out-Null  # The function is available here
+}
+```
+
+## EnvironmentModule Unloaded
+This event is triggered as soon as the unloading procedure of the module was completed. The following arguments are provided:
+1. [ModuleInfo] module: The module that was unloaded
+
+The code below shows a simple module file (psm1) that does use the event.
+
+```powershell
+param(
+    [parameter(Position=0, Mandatory=$true)]
+    [EnvironmentModuleCore.EnvironmentModule]
+    $Module
+)
+
+Register-ObjectEvent -InputObject $Module -EventName "OnUnloaded" -Action {
+    $env:PROGRAM_D_LOADED = "false"
+}
+```
