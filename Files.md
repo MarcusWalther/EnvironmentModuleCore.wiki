@@ -44,18 +44,17 @@ The following attributes are available:
 | Attribute name | Data type | Default | Description |
 | ---------------|-----------|---------|-------------|
 | Dependencies | *String*[] or *Object*[] | @() | The dependencies to load first. See [Dependency Definition](#dependency-definition) for details. |
-| RequiredItems | *String[]* | @() | The files that must be exist in the search path directory in order to mark it as module root. See [Root Path Detection](#root-path-detection) for further details. |
-| DefaultSearchPaths | *String[]* or *Object*[] | @() | The directories to check for the required items. See [Root Path Detection](#root-path-detection) for further details. User defined search paths can be added with the help of the function *Add-EnvironmentModuleSearchPath*. |
+| RequiredItems | *String[]* | @() | The files that must be exist in the search path directory in order to mark it as module root. See [Root Path Detection](https://github.com/MarcusWalther/EnvironmentModuleCore/wiki/Search-Procedures#root-path-detection) for further details. |
+| DefaultSearchPaths | *String[]* or *Object*[] | @() | The directories to check for the required items. See [Root Path Detection](https://github.com/MarcusWalther/EnvironmentModuleCore/wiki/Search-Procedures#root-path-detection) for further details. User defined search paths can be added with the help of the function *Add-EnvironmentModuleSearchPath*. |
 | DirectUnload | *Boolean* | $false | A boolean value that does indicate if the module itself should be unloaded after the loading procedure. Only the loaded dependencies will persist if the value is set to "$true". |
 | SwitchDirectoryToModuleRoot | *Boolean* | $false | The current directory of the active Powershell session will be set to the module root directory if this value is set to "$true". |
 | StyleVersion | *String* | "3.0" | The style version of the module. Not used at the moment, but may be used to identify breaking format changes in the future. |
 | Category| *String* | "" | The category of the module. Only used for module grouping. |
-| Parameters | *Object* | @{} | The parameters to set on load. See [Working with Parameters](#working-with-parameters) for details. |
-| Paths | *Object* | @{} | The static path manipulations to set. See [Working with Environment Variables](#Working-With-Environment-Variables#static-definition-pse1-file) for details. |
+| Parameters | *Object* | @{} | The parameters to set on load. See [Working with Parameters](https://github.com/MarcusWalther/EnvironmentModuleCore/wiki/Working-with-Parameters) for details. |
+| Paths | *Object* | @{} | The static path manipulations to set. See [Working with Environment Variables](https://github.com/MarcusWalther/EnvironmentModuleCore/wiki/Working-With-Environment-Variables#static-definition-pse1-file) for details. |
 | MergeModules | *String*[] | @() | Environment module file (pse1) that should be merged. See [Merge Modules](#merge-modules) for more information. |
 
 ### Dependency Definition
-
 Dependencies are either specified by string or by an Powershell object. With the help of the object syntax it is possible to set a dependency to optional. That means that the loading procedure will not fail if the module is not available.
 
 ```powershell
@@ -63,7 +62,15 @@ Dependencies = @("Jenkins", "VisualStudioCode", @{Name="Java"; Optional="$true"}
 ```
 
 ### Merge Modules
+It is possible to merge parameter and dependency definitions of other pse1 files into the environment module. This is especially helpful when dependencies are specified in a separate repository.
 
+```powershell
+MergeModules = @("%[Path]{ModuleRoot}/Dependencies.pse1%", "D:/MyModule.pse1")
+```
+
+***
+💡 **Value Placeholders are supported.**
+***
 
 ## Module File - Optional (psm1)
 The main code file of the module. It is not required by the EnvironmentModuleCore algorithm. However, it defines the dynamic content like functions, environment variables or aliases.
