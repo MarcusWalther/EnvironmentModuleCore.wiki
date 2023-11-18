@@ -3,3 +3,5 @@ A caching mechanism was implemented in order to speedup the loading time of the 
 ```powershell
 Update-EnvironmentModuleCache
 ```
+
+The cache update will also create the default modules. See [Default Modules](https://github.com/MarcusWalther/EnvironmentModuleCore/wiki/Creating-Environment-Modules#default-modules) for details.
