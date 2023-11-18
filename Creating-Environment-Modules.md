@@ -2,6 +2,7 @@ A new environment module can be created with the function **New-EnvironmentModul
 
 ```powershell
 New-EnvironmentModule -Name "MyNewModule"  # The code will ask for the target location. Use -Path in order to specify the storage target directly.
+# Edit-EnvironmentModule "MyNewModule"  # Will open the created module file pse1 in the default editor
 ```
 
 # Copy Environment Modules
