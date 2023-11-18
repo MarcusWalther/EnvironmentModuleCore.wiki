@@ -4,7 +4,7 @@ The wiki pages should give you more detailed Knowledge about the structure and t
 <img src="https://github.com/MarcusWalther/EnvironmentModuleCoreSrc/blob/master/Doc/Overview.png?raw=true" height="250">
 </p>
 
-The module **EnvironmentModuleCore** is a usual Powershell Module defined by the Files "psd1", "psm1" and additionally "pse1" (see [files](https://github.com/MarcusWalther/EnvironmentModules/wiki/Files)). It gives you the possibility to manipulate the PowerShell environment using Environment Modules. Each Environment Module is a Module that can use the following extension points of the environment:
+The module **EnvironmentModuleCore** is a usual Powershell Module implemented in Powershell and C# files. It gives you the possibility to manipulate the PowerShell environment using Environment Modules. An Environment Module is a Powershell Module with an additional pse1 description file. Such a module can use the following extension points in order to manipulate the environment dynamically:
 
 | **Category**               | **Description**                             |
 |----------------------------|---------------------------------------------|
