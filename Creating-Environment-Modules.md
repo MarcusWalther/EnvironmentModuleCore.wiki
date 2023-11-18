@@ -20,3 +20,12 @@ The name of an environment module plays an important role, because it is used to
 * **AdditionalOptions**: Additional options that are given in the final part of the name. Like *NotepadPlusPlus-7_4_2-x86-DEV*.
 
 It is not possible to load two modules with the same base name. So for instance the module "VisualStudioCode-x64" cannot be imported when "VisualStudioCode-x86" was already loaded.
+
+# Default Modules
+Especially if detailed module names are used (like "*NotepadPlusPlus-7_4_2-x86*") it is sometimes helpful to import just one version of the application, independent of its version or architecture. Temporary default modules are automatically created for that purpose as soon as the cache is updated.
+
+```powershell
+Import-EnvironmentModule NotepadPlusPlus-7_4_2-x86  # Full qualified name
+Import-EnvironmentModule NotepadPlusPlus  # A default module that will import the first matching NotepadPlusPlus module
+Import-EnvironmentModule NotepadPlusPlus-x86  # A default module that will import the first matching NotepadPlusPlus module in x86 architecture
+```
