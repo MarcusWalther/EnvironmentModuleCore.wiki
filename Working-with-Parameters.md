@@ -24,3 +24,12 @@ The parameters can be read or manipulated using the functions listed below.
 | **Set-EnvironmentModuleParameter** | Change the value of a parameter. |
 | **Get-EnvironmentModuleParameter** | Get the information object of a parameter (including the value). |
 
+```powershell
+param(
+    [parameter(Position=0, Mandatory=$true)]
+    [EnvironmentModuleCore.EnvironmentModule]
+    $Module
+)
+
+Set-EnvironmentModuleParameter "Program.Parameter3" "MyValue"
+```
