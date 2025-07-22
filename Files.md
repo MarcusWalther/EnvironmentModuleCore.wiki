@@ -53,6 +53,7 @@ The following attributes are available:
 | Parameters | *Object* | @{} | The parameters to set on load. See [Working with Parameters](https://github.com/MarcusWalther/EnvironmentModuleCore/wiki/Working-with-Parameters) for details. |
 | Paths | *Object* | @{} | The static path manipulations to set. See [Working with Environment Variables](https://github.com/MarcusWalther/EnvironmentModuleCore/wiki/Working-With-Environment-Variables#static-definition-pse1-file) for details. |
 | MergeModules | *String*[] | @() | Environment module file (pse1) that should be merged. See [Merge Modules](#merge-modules) for more information. |
+| VersionSpecifier| *Object*[] | @() | Special sources that define the concrete version of the installed product. See [Version Specifier](#version-specifier) for more information. |
 
 ### Dependency Definition
 Dependencies are either specified by string or by an Powershell object. With the help of the object syntax it is possible to set a dependency to optional. That means that the loading procedure will not fail if the module is not available.
@@ -66,6 +67,25 @@ It is possible to merge parameter and dependency definitions of other pse1 files
 
 ```powershell
 MergeModules = @("%[Path]{ModuleRoot}/Dependencies.pse1%", "D:/MyModule.pse1")
+```
+
+***
+💡 **Value Placeholders are supported.**
+***
+
+### Version Specifier
+It might by helpful to extract the exact version of an installed environment module. Especially if programs are used that provide auto update possibilities, it is often not possible to specify the version statically in the environment module name. The following sources are supported for the version extraction:
+* FILE_VERSION: Reads the version from the meta information of the file. Usually this is used for dll and exe files.
+* REGEX_FILE_VERSION: Reads the version from a text file and tries to find a matching regex pattern. This is for instance helpful if the version is specified in a README or code file.
+* CONSTANT_VERSION: A simple constant version value. This is mostly used for testing.
+
+```powershell
+VersionSpecifier = @(
+  @{
+    "Type" = "FILE_VERSION";
+    "File" = "%[Path]{ModuleRoot}/myfile.exe%"
+  }
+)
 ```
 
 ***
