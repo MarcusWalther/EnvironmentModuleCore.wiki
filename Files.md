@@ -76,14 +76,40 @@ MergeModules = @("%[Path]{ModuleRoot}/Dependencies.pse1%", "D:/MyModule.pse1")
 ### Version Specifier
 It might by helpful to extract the exact version of an installed environment module. Especially if programs are used that provide auto update possibilities, it is often not possible to specify the version statically in the environment module name. The following sources are supported for the version extraction:
 * FILE_VERSION: Reads the version from the meta information of the file. Usually this is used for dll and exe files.
-* REGEX_FILE_VERSION: Reads the version from a text file and tries to find a matching regex pattern. This is for instance helpful if the version is specified in a README or code file.
-* CONSTANT_VERSION: A simple constant version value. This is mostly used for testing.
-
 ```powershell
 VersionSpecifier = @(
   @{
     "Type" = "FILE_VERSION";
     "File" = "%[Path]{ModuleRoot}/myfile.exe%"
+  }
+)
+```
+* REGEX_FILE_VERSION: Reads the version from a text file and tries to find a matching regex pattern. This is for instance helpful if the version is specified in a README or code file. The version must be specified by a regex group called "Version".
+```powershell
+VersionSpecifier = @(
+  @{
+    "Type" = "REGEX_FILE_VERSION"
+    "File" = "%[Path]{ModuleBase}/Readme.txt%"
+    "Value" = "VERSION = (?<Version>.+)"
+  }
+)
+```
+* CONSTANT_VERSION: A simple constant version value. This is mostly used for testing.
+```powershell
+VersionSpecifier = @(
+  @{
+    "Type" = "CONSTANT_VERSION"
+    "Value" = "1.4.4"
+  }
+)
+```
+* TYPE_REGEX_FILE_NAME_VERSION: The version is extracted from a file name. This is often helpful for java applications, where the version is stored as part of the jar file name. The version must be specified by a regex group called "Version".
+```powershell
+VersionSpecifier = @(
+  @{
+   "Type" = "REGEX_FILE_NAME_VERSION"
+    "File" = "%{ModuleBase}/*.jar%"
+    "Value" = "libabc-j2se-(?<Version>.+)\.jar"
   }
 )
 ```
