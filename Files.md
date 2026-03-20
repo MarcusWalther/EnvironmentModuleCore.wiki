@@ -69,6 +69,17 @@ It is possible to merge parameter and dependency definitions of other pse1 files
 MergeModules = @("%[Path]{ModuleRoot}/Dependencies.pse1%", "D:/MyModule.pse1")
 ```
 
+All modules that are loaded in the main environment file have a higher priority than the modules specified by the merge module. This way it is possible to overwrite certain modules. In case a special priority is required, it is also possible to specify a priority parameter like shown below. The default priority is 0.
+
+```powershell
+Dependencies = @(
+    @{
+        "Name" = "ProgramD-x64"
+        "Priority" = 2
+    }
+)
+```
+
 ***
 💡 **Value Placeholders are supported.**
 ***
